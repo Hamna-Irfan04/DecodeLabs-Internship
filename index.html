@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Law — Case Docket</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <div class="nav-bar">
+    <a class="wordmark" href="#top">Meridian<span>Law</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle menu" id="navToggle"></button>
+  </div>
+  <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+    <a href="#docket">Docket</a>
+    <a href="#countdown">Deadlines</a>
+    <a href="#top" class="btn btn-primary" style="margin: 0.5rem 1.25rem; width: fit-content;">New Matter</a>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="hero" id="top">
+    <p class="hero-eyebrow">Case Management</p>
+    <h1>Every matter, one clear docket.</h1>
+    <p class="lede">Track active cases, filing deadlines, and client status in a single responsive view built for desks, tablets in court, and phones between hearings.</p>
+  </section>
+
+  <div class="content-grid">
+    <article class="docket" id="docket">
+      <h2>Case Docket</h2>
+
+      <div class="docket-controls">
+        <input type="search" id="matterSearch" aria-label="Search cases by client or matter name" placeholder="Search by client or matter&hellip;">
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter cases by status" id="filterTabs">
+        <button class="btn btn-ghost is-active" role="tab" aria-selected="true" data-filter="all">All (5)</button>
+        <button class="btn btn-ghost" role="tab" aria-selected="false" data-filter="active">Active</button>
+        <button class="btn btn-ghost" role="tab" aria-selected="false" data-filter="pending">Pending</button>
+        <button class="btn btn-ghost" role="tab" aria-selected="false" data-filter="overdue">Overdue</button>
+        <button class="btn btn-ghost" role="tab" aria-selected="false" data-filter="closed">Closed</button>
+      </div>
+
+      <div class="docket-table-wrap">
+        <table class="docket-table" id="docketTable">
+          <caption>Open and recently closed matters, sorted by filing deadline</caption>
+          <thead>
+            <tr>
+              <th scope="col">Matter</th>
+              <th scope="col">Client</th>
+              <th scope="col">Type</th>
+              <th scope="col">Status</th>
+              <th scope="col">Deadline</th>
+            </tr>
+          </thead>
+          <tbody id="docketBody">
+            <tr data-status="overdue" data-name="meridian coastal freight">
+              <td>Meridian v. Coastal Freight</td>
+              <td>Meridian Logistics Inc.</td>
+              <td>Discovery Response</td>
+              <td><span class="status-badge status-overdue">Overdue</span></td>
+              <td>2 days overdue</td>
+            </tr>
+            <tr data-status="active" data-name="whitfield sorrel holdings">
+              <td>Whitfield v. Sorrel Holdings</td>
+              <td>Dana Whitfield</td>
+              <td>Motion to Dismiss</td>
+              <td><span class="status-badge status-active">Active</span></td>
+              <td>Due in 3 days</td>
+            </tr>
+            <tr data-status="pending" data-name="estate of r calloway">
+              <td>Estate of R. Calloway</td>
+              <td>Calloway Family</td>
+              <td>Probate Filing</td>
+              <td><span class="status-badge status-pending">Pending</span></td>
+              <td>Due in 9 days</td>
+            </tr>
+            <tr data-status="active" data-name="nguyen family trust">
+              <td>Nguyen Family Trust</td>
+              <td>Linh Nguyen</td>
+              <td>Document Review</td>
+              <td><span class="status-badge status-active">Active</span></td>
+              <td>Due in 21 days</td>
+            </tr>
+            <tr data-status="closed" data-name="ashworth divorce">
+              <td>Ashworth Divorce Settlement</td>
+              <td>Ashworth v. Ashworth</td>
+              <td>Settlement Draft</td>
+              <td><span class="status-badge status-closed">Closed</span></td>
+              <td>&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <aside class="countdown-panel" id="countdown" aria-label="Docket countdown">
+      <h2>Docket Countdown</h2>
+      <p class="panel-caption">Filing deadlines, sorted by urgency.</p>
+
+      <div class="countdown-summary" aria-hidden="false">
+        <div class="summary-chip overdue">
+          <span class="n" id="countOverdue">0</span>
+          <span class="lbl">Overdue</span>
+        </div>
+        <div class="summary-chip soon">
+          <span class="n" id="countSoon">0</span>
+          <span class="lbl">Due soon</span>
+        </div>
+        <div class="summary-chip ontrack">
+          <span class="n" id="countOnTrack">0</span>
+          <span class="lbl">On track</span>
+        </div>
+      </div>
+
+      <ul class="countdown-list" id="countdownList" aria-live="polite"></ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>Meridian Law</h3>
+      <p style="font-size:0.88rem; color: rgba(245,237,228,0.85); max-width: 32ch;">Case and deadline management built for small and mid-size practices.</p>
+    </div>
+    <div>
+      <h3>Docket</h3>
+      <ul class="footer-links">
+        <li><a href="#docket">All matters</a></li>
+        <li><a href="#countdown">Deadlines</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul class="footer-links">
+        <li><a href="mailto:docket@meridianlaw.example">docket@meridianlaw.example</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-meta container">
+    <span>&copy;  Meridian Law</span>
+    <span>Built with semantic HTML, CSS Grid &amp; Flexbox &mdash; no frameworks</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
